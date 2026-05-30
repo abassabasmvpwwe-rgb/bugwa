@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATENXA 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gelap: '#0f0514',
+                        ungu: '#4b0082',
+                        merah: '#ff002b',
+                        merahGelap: '#8b0000',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .glass { background: rgba(15, 5, 20, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 0, 43, 0.2); }
+            .text-shadow { text-shadow: 0 0 10px rgba(255, 0, 43, 0.6); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gelap to-ungu min-h-screen font-sans text-white flex flex-col items-center justify-center p-4">
+
+    <!-- KOTAK LOGIN UTAMA -->
+    <div class="w-full max-w-md glass rounded-3xl p-8 shadow-2xl">
+        
+        <!-- JUDUL -->
+        <div class="text-center mb-8">
+            <h1 class="text-[clamp(2.2rem,6vw,3.5rem)] font-extrabold text-merah text-shadow tracking-wider">ATENXA 5</h1>
+            <p class="text-gray-400 text-sm uppercase tracking-widest">APK SADAP JARAK JAUH</p>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <div class="space-y-5">
+            <!-- USERNAME -->
+            <div class="relative">
+                <i class="fa fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input id="user" type="text" placeholder="MASUKKAN USERNAME" class="w-full bg-black/50 border border-merah/30 rounded-xl py-3.5 pl-11 pr-4 focus:outline-none focus:border-merah focus:ring-2 focus:ring-merah/20 transition">
+            </div>
+
+            <!-- KEY / KUNCI -->
+            <div class="relative">
+                <i class="fa fa-key absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input id="key" type="password" placeholder="MASUKKAN KEY / KUNCI" class="w-full bg-black/50 border border-merah/30 rounded-xl py-3.5 pl-11 pr-4 focus:outline-none focus:border-merah focus:ring-2 focus:ring-merah/20 transition">
+            </div>
+
+            <!-- TOMBOL MASUK -->
+            <button onclick="cekLogin()" class="w-full bg-gradient-to-r from-merahGelap to-merah hover:from-merah hover:to-merahGelap text-white font-bold py-4 rounded-xl text-lg tracking-wider transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-merah/20">
+                MASUK KE DASHBOARD
+            </button>
+
+            <!-- TULISAN YANG DIHAPUS -> SUDAH KITAK HAPUS SESUAI PERINTAH -->
+
+        </div>
+    </div>
+
+    <!-- HALAMAN DASHBOARD (SEMBUNYI DULU) -->
+    <div id="dashboard" class="hidden w-full max-w-md">
+        <div class="glass rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-merah to-ungu"></div>
+            
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-merah">ATENXA 5</h2>
+                <span class="bg-green-500/20 text-green-400 text-xs px-3 py-1 rounded-full flex items-center"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span> AKTIF</span>
+            </div>
+
+            <div class="bg-black/40 rounded-xl p-4 mb-6 border border-merah/100 text-center">
+                <h3 class="text-lg font-semibold mb-1">Null.eXeCutive</h3>
+                <p class="text-xs text-gray-400">Elite Security Team</p>
+            </div>
+
+            <div class="space-y-3 mb-8">
+                <button onclick="halamanUtama()" class="w-full bg-gradient-to-r from-merahGelap/80 to-merah/80 py-3.5 rounded-xl font-bold hover:shadow-lg hover:shadow-merah/20 transition">
+                    ➜ MASUK FITUR UTAMA
+                </button>
+                <button class="w-full bg-gray-800/80 py-3 rounded-xl hover:bg-gray-700 transition">
+                    ⚙️ PENGATURAN AKUN
+                </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="p-2 rounded-lg bg-black/30"><i class="fa fa-shield text-merah text-lg mb-1"></i><p>AMAN</p></div>
+                <div class="p-2 rounded-lg bg-black/30"><i class="fa fa-bolt text-merah text-lg mb-1"></i><p>CEPAT</p></div>
+                <div class="p-2 rounded-lg bg-black/30"><i class="fa fa-headphones text-merah text-lg mb-1"></i><p>SUKSES</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN FITUR UTAMA (SETELAH LOGIN BERHASIL) -->
+    <div id="fitur" class="hidden w-full max-w-md">
+        <div class="glass rounded-3xl p-6 shadow-2xl">
+            <h2 class="text-center text-xl font-bold text-merah mb-6">PANEL KONTROL</h2>
+
+            <!-- NOMOR TARGET -->
+            <div class="mb-4">
+                <label class="text-sm text-gray-300 mb-2 block">NOMOR TARGET / KORBAN</label>
+                <div class="relative">
+                    <i class="fa fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                    <input type="text" placeholder="62xxxxxxxxxx" class="w-full bg-black/50 border border-merah/30 rounded-lg py-3 pl-10 pr-4">
+                </div>
+            </div>
+
+            <!-- PILIH BUG -->
+            <div class="mb-4">
+                <label class="text-sm text-gray-300 mb-2 block">PILIH JENIS BUG / SERANGAN</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-cyan-900/30 border border-cyan-500 rounded-lg p-3 text-center cursor-pointer hover:bg-cyan-800/40 transition">
+                        <p class="font-semibold">FC INVISIBLE</p>
+                        <span class="text-xs text-cyan-300">cxinv</span>
+                    </div>
+                    <div class="bg-purple-900/30 border border-purple-500 rounded-lg p-3 text-center cursor-pointer hover:bg-purple-800/40 transition">
+                        <p class="font-semibold">DELAY KELUAR</p>
+                        <span class="text-xs text-purple-300">delay</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PILIH PENGIRIM -->
+            <div class="mb-6">
+                <label class="text-sm text-gray-300 mb-2 block">METODE PENGIRIMAN</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-teal-900/30 border border-teal-500 rounded-lg p-3 text-center cursor-pointer hover:bg-teal-800/40 transition">
+                        <p class="font-semibold">🔒 PRIBADI</p>
+                        <span class="text-xs text-teal-300">Khusus</span>
+                    </div>
+                    <div class="bg-indigo-900/30 border border-indigo-500 rounded-lg p-3 text-center cursor-pointer hover:bg-indigo-800/40 transition">
+                        <p class="font-semibold">🌐 GLOBAL</p>
+                        <span class="text-xs text-indigo-300">Publik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOMBOL KIRIM -->
+            <button class="w-full bg-gradient-to-r from-green-700 to-green-500 py-4 rounded-lg font-bold text-lg hover:shadow-lg hover:shadow-green-500/20 transition">
+                ➤ KIRIM SERANGAN
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIN SESUAI PERINTAH ANDA -->
+    <script>
+        function cekLogin() {
+            const user = document.getElementById('user').value.trim();
+            const key = document.getElementById('key').value.trim();
+
+            // DAFTAR AKUN SESUAI PERINTAH
+            if(
+                (user === 'MEMBER1' && key === 'MEMBER1') ||
+                (user === 'MEMBER2' && key === 'MEMBER2') ||
+                (user === 'MIAWxALEX' && key === 'MIAWxALEX') // KHUSUS DEV
+            ) {
+            alert("✅ LOGin BERHASIL! Selamat datang, " + user);
+            // MASUK KE DASHBOARD
+            document.querySelector('.max-w-md').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            } else {
+                alert("❌ GAGAL! User atau Key SALAH / TIDAK TERDAFTAR");
+            }
+        }
+
+        function halamanUtama() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('fitur').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
